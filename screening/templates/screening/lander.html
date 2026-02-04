@@ -1,0 +1,80 @@
+{% extends 'screening/base.html' %}
+
+{% block content %}
+<div class="card animate-fade-in" style="text-align: center; padding: 4rem 2rem;">
+    <h1
+        style="font-size: 3rem; margin-bottom: 1.5rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        Psychometric Screening Assessment
+    </h1>
+    <p
+        style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 3rem auto; line-height: 1.6;">
+        Our clinical-grade screening tool analyzes your psychological readiness across multiple domains to provide safe,
+        actionable career and wellness routing.
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 4rem;">
+        <div class="stat-box">
+            <span class="stat-num">{{ count|default:"0" }}+</span>
+            <span class="stat-label">Assessments Taken</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-num">8</span>
+            <span class="stat-label">Clinical Domains</span>
+        </div>
+    </div>
+
+    <a href="{% url 'screening:questionnaire' %}" class="btn"
+        style="padding: 1.25rem 4rem; font-size: 1.25rem; border-radius: 1rem;">
+        Start Free Assessment
+    </a>
+
+    <div
+        style="margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left;">
+        <div class="feature">
+            <h3>Domain-Based Scoring</h3>
+            <p>Analysis of Mood, Anxiety, Cognition, and Regulation.</p>
+        </div>
+        <div class="feature">
+            <h3>Intelligent Routing</h3>
+            <p>Direct paths to Verbal, Personality, or SJT assessments.</p>
+        </div>
+        <div class="feature">
+            <h3>Safety First</h3>
+            <p>Automatic detection of clinical indicators requiring professional support.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .stat-num {
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: var(--accent-color);
+    }
+
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .feature h3 {
+        color: var(--accent-color);
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}

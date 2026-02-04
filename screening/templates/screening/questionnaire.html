@@ -1,0 +1,61 @@
+{% extends 'screening/base.html' %}
+{% block content %}
+<div class="card animate-fade-in">
+    <h2 style="font-weight: 600;">Diagnosis-Oriented Screening</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Please answer based on the past two weeks.</p>
+    <form method="POST">
+        {% csrf_token %}
+        {% for question in questions %}
+        <div class="question-block"
+            style="margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem;">
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">{{ forloop.counter }}. {{ question.text }}</p>
+            <div class="choices-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                {% for choice in question.choices.all %}
+                <label class="choice-label">
+                    <input type="radio" name="q_{{ question.id }}" value="{{ choice.score }}" required>
+                    <span class="choice-text">{{ choice.text }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        <div style="text-align: right; margin-top: 2rem;">
+            <button type="submit" class="btn" style="padding: 1rem 3rem;">Submit Assessment</button>
+        </div>
+    </form>
+</div>
+<style>
+    .choice-label {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        cursor: pointer;
+    }
+
+    .choice-label:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--accent-color);
+    }
+
+    .choice-label input {
+        margin-right: 0.75rem;
+        accent-color: var(--accent-color);
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+
+    .choice-text {
+        font-size: 0.95rem;
+        color: var(--text-main);
+    }
+
+    .choice-label:has(input:checked) {
+        background: rgba(56, 189, 248, 0.1);
+        border-color: var(--accent-color);
+    }
+</style>
+{% endblock %}
